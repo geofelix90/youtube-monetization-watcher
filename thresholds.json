@@ -1,0 +1,33 @@
+{
+  "_source": "https://support.google.com/youtube/answer/72851 and https://blog.youtube/news-and-events/new-opportunities-to-earn-and-changes-to-the-youtube-partner-program/",
+  "_note": "Check these against YouTube's official pages before relying on them. Add a new entry with a later effective_from date when YouTube changes the rules.",
+  "tiers": [
+    {
+      "id": "fan_funding",
+      "name": "Early YPP access (fan funding and Shopping)",
+      "effective_from": "2023-06-13",
+      "subscribers": 500,
+      "public_uploads_90d": 3,
+      "watch_hours_365d": 3000,
+      "shorts_views_90d": 3000000
+    },
+    {
+      "id": "ad_revenue",
+      "name": "Full YPP (ad and Premium revenue sharing)",
+      "effective_from": "2018-02-20",
+      "subscribers": 1000,
+      "public_uploads_90d": 0,
+      "watch_hours_365d": 4000,
+      "shorts_views_90d": 10000000
+    },
+    {
+      "id": "ad_revenue",
+      "name": "Full YPP (ad and Premium revenue sharing)",
+      "effective_from": "2027-02-01",
+      "subscribers": 1000,
+      "public_uploads_90d": 0,
+      "watch_hours_365d": 8000,
+      "shorts_views_90d": 20000000
+    }
+  ]
+}

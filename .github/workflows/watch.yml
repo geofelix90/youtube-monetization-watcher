@@ -1,0 +1,43 @@
+name: Monetization watch
+
+on:
+  schedule:
+    - cron: "17 4 * * *"   # daily at 04:17 UTC (07:17 Doha)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run tests
+        run: python -m unittest discover -s tests
+
+      - name: Build status report
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+          WATCH_HOURS: ${{ vars.WATCH_HOURS_365D }}
+          SHORTS_VIEWS: ${{ vars.SHORTS_VIEWS_90D }}
+        run: |
+          args="--output STATUS.md"
+          [ -n "$WATCH_HOURS" ] && args="$args --watch-hours $WATCH_HOURS"
+          [ -n "$SHORTS_VIEWS" ] && args="$args --shorts-views $SHORTS_VIEWS"
+          [ -z "$YT_API_KEY" ] && args="$args --no-api"
+          python ypp_watcher.py $args
+
+      - name: Commit STATUS.md if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add STATUS.md
+          git diff --cached --quiet || git commit -m "Update monetization status"
+          git push
