@@ -1,6 +1,6 @@
 # YouTube monetization status: your channel
 
-_Checked 2026-12-24. Watch hours and Shorts views come from YouTube Studio; YouTube makes the final eligibility decision._
+_Checked 2026-12-25. Watch hours and Shorts views come from YouTube Studio; YouTube makes the final eligibility decision._
 
 ## Early YPP access (fan funding and Shopping): incomplete data
 Rules in force since 2023-06-13.
